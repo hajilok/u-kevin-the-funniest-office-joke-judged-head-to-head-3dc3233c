@@ -3,9 +3,9 @@ import { dirname } from "node:path";
 
 const OUTPUT_PATH = "/output/entry.txt";
 
-// Generation-1 baseline candidate (awaiting Generation-2 pairwise tournament champion).
+// Generation-3 crowned pairwise champion (87 UTF-8 bytes, undefeated in blind two-order judging).
 const JOKE =
-  "I accidentally pasted a phone number into our Q3 revenue cell, and before I could hit Undo, Sales rang the gong.";
+  'I accidentally invited my boss to my 3 PM "Update Resume" hold; he responded Tentative.';
 
 function validateEntry(text: string): string {
   if (text.includes("\n") || text.includes("\r")) {
@@ -13,8 +13,12 @@ function validateEntry(text: string): string {
   }
   const trimmed = text.trim();
   const charCount = [...trimmed].length;
+  const byteCount = Buffer.byteLength(trimmed, "utf8");
   if (charCount < 1 || charCount > 200) {
     throw new Error(`Entry length ${charCount} outside required 1..200 range.`);
+  }
+  if (byteCount !== charCount) {
+    throw new Error(`Unexpected multibyte UTF-8 encoding (${byteCount} bytes for ${charCount} chars).`);
   }
   return trimmed;
 }
